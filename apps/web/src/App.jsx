@@ -1,7 +1,10 @@
 
 import { useEffect, useState } from "react";
+
 import { getApiHealth } from "./services/healthService";
 import Sidebar from "./components/layout/Sidebar";
+import Dashboard from "./components/dashboard/Dashboard";
+
 import "./App.css";
 
 function App() {
@@ -15,6 +18,7 @@ function App() {
 
   const [retryCount, setRetryCount] = useState(0);
 
+  // Check backend API health
   useEffect(() => {
     const controller = new AbortController();
 
@@ -39,6 +43,7 @@ function App() {
     return () => controller.abort();
   }, [retryCount]);
 
+  // Retry backend connection
   const handleRetry = () => {
     setHealth({
       status: "checking",
@@ -49,86 +54,34 @@ function App() {
     setRetryCount((count) => count + 1);
   };
 
+  // Render the selected page
   const renderPage = () => {
-    if (activePage !== "Overview") {
+    if (activePage === "Overview") {
       return (
-        <section className="module-placeholder">
-          <span className="eyebrow">
-            {activePage.toUpperCase()}
-          </span>
-
-          <h2>{activePage}</h2>
-
-          <p>
-            This module will be implemented in a
-            future development phase.
-          </p>
-
-          <span className="module-status">
-            Planned module
-          </span>
-        </section>
+        <Dashboard
+          health={health}
+          onRetry={handleRetry}
+        />
       );
     }
 
     return (
-      <>
-        <div className="page-heading">
-          <p className="eyebrow">SYSTEM OVERVIEW</p>
+      <section className="module-placeholder">
+        <span className="eyebrow">
+          {activePage.toUpperCase()}
+        </span>
 
-          <h2>Operations overview</h2>
+        <h2>{activePage}</h2>
 
-          <p className="description">
-            Monitor your AI operations platform and
-            backend service connectivity.
-          </p>
-        </div>
+        <p>
+          This module will be implemented in a
+          future development phase.
+        </p>
 
-        <article className={`status-card ${health.status}`}>
-          <div className="status-heading">
-            <div>
-              <p className="card-label">BACKEND API</p>
-
-              <h3>
-                {health.status === "checking" &&
-                  "Checking connection..."}
-
-                {health.status === "online" &&
-                  "API is operational"}
-
-                {health.status === "offline" &&
-                  "API is unavailable"}
-              </h3>
-            </div>
-
-            <span className={`status-badge ${health.status}`}>
-              {health.status.toUpperCase()}
-            </span>
-          </div>
-
-          {health.data && (
-            <div className="api-details">
-              <p>Service: {health.data.service}</p>
-              <p>Status: {health.data.status}</p>
-              <p>
-                Uptime: {health.data.uptimeSeconds} seconds
-              </p>
-            </div>
-          )}
-
-          {health.error && (
-            <p className="error-message">{health.error}</p>
-          )}
-
-          <button
-            className="retry-button"
-            onClick={handleRetry}
-            disabled={health.status === "checking"}
-          >
-            Check connection
-          </button>
-        </article>
-      </>
+        <span className="module-status">
+          Planned module
+        </span>
+      </section>
     );
   };
 
