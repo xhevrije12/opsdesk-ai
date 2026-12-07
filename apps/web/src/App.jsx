@@ -1,122 +1,129 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+
+import { useEffect, useState } from "react";
+import { getApiHealth } from "./services/healthService";
+import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0)
+  // Store the backend connection status.
+  const [health, setHealth] = useState({
+    status: "checking",
+    data: null,
+    error: null,
+  });
+
+  // Used to trigger a new health check.
+  const [retryCount, setRetryCount] = useState(0);
+
+  // Synchronize the React component with the backend API.
+  useEffect(() => {
+    const controller = new AbortController();
+
+    getApiHealth({ signal: controller.signal })
+      .then((data) => {
+        setHealth({
+          status: "online",
+          data,
+          error: null,
+        });
+      })
+      .catch((error) => {
+        if (error.name !== "AbortError") {
+          setHealth({
+            status: "offline",
+            data: null,
+            error: error.message,
+          });
+        }
+      });
+
+    return () => {
+      controller.abort();
+    };
+  }, [retryCount]);
+
+  // Handle manual connection checks.
+  const handleRetry = () => {
+    setHealth({
+      status: "checking",
+      data: null,
+      error: null,
+    });
+
+    setRetryCount((count) => count + 1);
+  };
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <main className="app-shell">
+      <header className="topbar">
+        <div className="brand">
+          <div className="brand-logo">OD</div>
+
+          <div>
+            <p className="eyebrow">OPSDESK AI</p>
+            <h1>Operations Platform</h1>
+          </div>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
+
+        <span className="environment">
+          LOCAL DEVELOPMENT
+        </span>
+      </header>
+
+      <section className="main-content">
+        <p className="eyebrow">SYSTEM OVERVIEW</p>
+
+        <h2>Service connectivity</h2>
+
+        <p className="description">
+          Monitor the connection between the OpsDesk
+          frontend and backend services.
+        </p>
+
+        <article className={`status-card ${health.status}`}>
+          <div className="status-heading">
+            <div>
+              <p className="card-label">BACKEND API</p>
+
+              <h3>
+                {health.status === "checking" &&
+                  "Checking connection..."}
+
+                {health.status === "online" &&
+                  "API is operational"}
+
+                {health.status === "offline" &&
+                  "API is unavailable"}
+              </h3>
+            </div>
+
+            <span className={`status-badge ${health.status}`}>
+              {health.status.toUpperCase()}
+            </span>
+          </div>
+
+          {health.data && (
+            <div className="api-details">
+              <p>Service: {health.data.service}</p>
+              <p>Status: {health.data.status}</p>
+              <p>Uptime: {health.data.uptimeSeconds} seconds</p>
+            </div>
+          )}
+
+          {health.error && (
+            <p className="error-message">{health.error}</p>
+          )}
+
+          <button
+            className="retry-button"
+            onClick={handleRetry}
+            disabled={health.status === "checking"}
+          >
+            Check connection
+          </button>
+        </article>
       </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    </main>
+  );
 }
 
-export default App
+export default App;
