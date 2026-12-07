@@ -34,9 +34,14 @@ OpsDesk AI aims to automate repetitive parts of this process while keeping human
 
 ## Project Status
 
-Currently in Phase 0: Project definition and documentation.
+Phase 1A completed:
+- React frontend scaffolded with Vite.
+- ESLint configured.
+- Dependencies installed.
+- Local development server verified.
 
-No live LLM provider is connected yet. The initial implementation will use a clearly identified mock provider.
+Currently working on Phase 1B:
+Node.js and Express backend setup.
 
 ## Development Principles
 
