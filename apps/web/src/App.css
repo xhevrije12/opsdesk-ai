@@ -1,84 +1,86 @@
 
-#root {
-  min-height: 100vh;
-}
-
 .app-shell {
   min-height: 100vh;
+  display: flex;
+  background: var(--color-background);
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
 }
 
 .topbar {
-  min-height: 90px;
-  padding: 20px 7%;
+  height: var(--header-height);
+  padding: 0 36px;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #ffffff;
-  border-bottom: 1px solid #e7eaf0;
-}
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.brand-logo {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  color: white;
-  background: #243b63;
-  border-radius: 12px;
-  font-weight: 800;
-}
-
-.eyebrow {
-  color: #65748b;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .topbar h1 {
-  font-size: 17px;
   margin: 3px 0 0;
+  font-size: var(--font-size-lg);
+  color: var(--color-text-primary);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  letter-spacing: 1.3px;
 }
 
 .environment {
+  padding: 8px 12px;
+  border-radius: 20px;
+
+  background: var(--color-surface-hover);
+  color: var(--color-text-secondary);
+
   font-size: 10px;
   font-weight: 700;
-  color: #64748b;
-  background: #f1f4f8;
-  padding: 9px 12px;
-  border-radius: 20px;
 }
 
 .main-content {
-  max-width: 900px;
-  margin: 80px auto;
-  padding: 0 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 38px 36px;
 }
 
-.main-content h2 {
-  font-size: 32px;
+.page-heading {
+  margin-bottom: 28px;
+}
+
+.page-heading h2,
+.module-placeholder h2 {
   margin: 10px 0;
-  letter-spacing: -1px;
+  color: var(--color-text-primary);
+  font-size: 28px;
+  letter-spacing: -0.7px;
 }
 
-.description {
-  color: #68758b;
+.description,
+.module-placeholder p {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
   line-height: 1.7;
-  margin-bottom: 30px;
 }
 
 .status-card {
-  background: white;
-  border: 1px solid #e5e9f0;
-  border-radius: 16px;
-  padding: 28px;
-  box-shadow: 0 8px 28px rgba(25, 40, 70, 0.04);
+  max-width: 700px;
+  padding: 26px;
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+
+  box-shadow: var(--shadow-card);
 }
 
 .status-heading {
@@ -88,7 +90,7 @@
 }
 
 .card-label {
-  color: #64748b;
+  color: var(--color-text-secondary);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -96,45 +98,55 @@
 
 .status-heading h3 {
   margin: 8px 0;
+  color: var(--color-text-primary);
 }
 
-.status-badge {
-  font-size: 11px;
-  font-weight: 700;
+.status-badge,
+.module-status {
   padding: 8px 12px;
   border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
 }
 
 .status-badge.online {
-  color: #087b51;
-  background: #e5f7ee;
+  color: var(--color-success);
+  background: var(--color-success-bg);
 }
 
 .status-badge.offline {
-  color: #b42318;
-  background: #fff0ee;
+  color: var(--color-danger);
+  background: var(--color-danger-bg);
 }
 
 .status-badge.checking {
-  color: #966000;
-  background: #fff7e5;
+  color: var(--color-warning);
+  background: var(--color-warning-bg);
 }
 
 .api-details {
   margin: 20px 0;
   padding: 16px;
-  background: #f7f9fc;
-  border-radius: 10px;
-  color: #52627a;
+
+  background: var(--color-background);
+  border-radius: var(--radius-md);
+
+  color: var(--color-text-secondary);
   font-size: 13px;
 }
 
 .retry-button {
-  background: #243b63;
-  border: 0;
-  color: white;
   padding: 11px 17px;
-  border-radius: 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+
+  color: white;
+  background: var(--color-primary);
+  font-weight: 600;
+}
+
+.retry-button:hover {
+  background: var(--color-primary-hover);
 }
 
 .retry-button:disabled {
@@ -143,24 +155,26 @@
 }
 
 .error-message {
-  color: #b42318;
+  color: var(--color-danger);
   font-size: 13px;
 }
 
-@media (max-width: 600px) {
-  .topbar {
-    padding: 16px 5%;
-  }
+.module-placeholder {
+  padding: 35px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
 
-  .environment {
-    display: none;
-  }
+.module-status {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--color-primary);
+  background: #e8eef8;
+}
 
+@media (max-width: 900px) {
   .main-content {
-    margin: 45px auto;
-  }
-
-  .main-content h2 {
-    font-size: 26px;
+    padding: 28px 22px;
   }
 }

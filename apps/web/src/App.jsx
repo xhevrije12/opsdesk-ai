@@ -1,20 +1,20 @@
 
 import { useEffect, useState } from "react";
 import { getApiHealth } from "./services/healthService";
+import Sidebar from "./components/layout/Sidebar";
 import "./App.css";
 
 function App() {
-  // Store the backend connection status.
+  const [activePage, setActivePage] = useState("Overview");
+
   const [health, setHealth] = useState({
     status: "checking",
     data: null,
     error: null,
   });
 
-  // Used to trigger a new health check.
   const [retryCount, setRetryCount] = useState(0);
 
-  // Synchronize the React component with the backend API.
   useEffect(() => {
     const controller = new AbortController();
 
@@ -36,12 +36,9 @@ function App() {
         }
       });
 
-    return () => {
-      controller.abort();
-    };
+    return () => controller.abort();
   }, [retryCount]);
 
-  // Handle manual connection checks.
   const handleRetry = () => {
     setHealth({
       status: "checking",
@@ -52,32 +49,40 @@ function App() {
     setRetryCount((count) => count + 1);
   };
 
-  return (
-    <main className="app-shell">
-      <header className="topbar">
-        <div className="brand">
-          <div className="brand-logo">OD</div>
+  const renderPage = () => {
+    if (activePage !== "Overview") {
+      return (
+        <section className="module-placeholder">
+          <span className="eyebrow">
+            {activePage.toUpperCase()}
+          </span>
 
-          <div>
-            <p className="eyebrow">OPSDESK AI</p>
-            <h1>Operations Platform</h1>
-          </div>
+          <h2>{activePage}</h2>
+
+          <p>
+            This module will be implemented in a
+            future development phase.
+          </p>
+
+          <span className="module-status">
+            Planned module
+          </span>
+        </section>
+      );
+    }
+
+    return (
+      <>
+        <div className="page-heading">
+          <p className="eyebrow">SYSTEM OVERVIEW</p>
+
+          <h2>Operations overview</h2>
+
+          <p className="description">
+            Monitor your AI operations platform and
+            backend service connectivity.
+          </p>
         </div>
-
-        <span className="environment">
-          LOCAL DEVELOPMENT
-        </span>
-      </header>
-
-      <section className="main-content">
-        <p className="eyebrow">SYSTEM OVERVIEW</p>
-
-        <h2>Service connectivity</h2>
-
-        <p className="description">
-          Monitor the connection between the OpsDesk
-          frontend and backend services.
-        </p>
 
         <article className={`status-card ${health.status}`}>
           <div className="status-heading">
@@ -105,7 +110,9 @@ function App() {
             <div className="api-details">
               <p>Service: {health.data.service}</p>
               <p>Status: {health.data.status}</p>
-              <p>Uptime: {health.data.uptimeSeconds} seconds</p>
+              <p>
+                Uptime: {health.data.uptimeSeconds} seconds
+              </p>
             </div>
           )}
 
@@ -121,8 +128,34 @@ function App() {
             Check connection
           </button>
         </article>
-      </section>
-    </main>
+      </>
+    );
+  };
+
+  return (
+    <div className="app-shell">
+      <Sidebar
+        activePage={activePage}
+        onNavigate={setActivePage}
+      />
+
+      <div className="app-main">
+        <header className="topbar">
+          <div>
+            <p className="eyebrow">WORKSPACE</p>
+            <h1>{activePage}</h1>
+          </div>
+
+          <span className="environment">
+            LOCAL DEVELOPMENT
+          </span>
+        </header>
+
+        <main className="main-content">
+          {renderPage()}
+        </main>
+      </div>
+    </div>
   );
 }
 
