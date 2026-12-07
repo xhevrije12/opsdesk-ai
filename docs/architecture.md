@@ -1,34 +1,64 @@
 
-# System Architecture
+# OpsDesk AI - System Architecture
 
 ## 1. Overview
 
-OpsDesk AI follows a modular architecture that separates the frontend, backend, AI processing, data storage, and operational infrastructure.
+OpsDesk AI is a modular AI operations platform designed to demonstrate how AI agents can assist business workflows through API integrations, data retrieval, controlled actions, and operational monitoring.
+
+The system separates the frontend, backend, AI processing, data storage, and infrastructure responsibilities.
 
 ## 2. Current Implementation
 
-- Frontend: React
-- Build Tool: Vite
-- Language: JavaScript
-- Linter: ESLint
-- Development Server: Vite
+### Frontend
+- React 19
+- JavaScript
+- Vite
+- ESLint
+- Fetch API
+- API connection status management
 
-The frontend has been successfully scaffolded and launched locally.
+### Backend
+- Node.js
+- Express 5
+- ES Modules
+- REST API
+- CORS middleware
+- JSON request handling
 
-## 3. Planned Architecture
+### Implemented API Endpoint
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /health | Returns backend service status |
+
+### Frontend-Backend Communication
+
+The React frontend communicates with the Express backend through HTTP requests.
+
+The frontend currently supports:
+- Checking backend availability.
+- Displaying ONLINE and OFFLINE states.
+- Handling connection errors.
+- Manually retrying failed requests.
+
+Manual integration tests have verified backend availability, failure detection, and recovery.
+
+## 3. Planned Architecture Components
 
 | Component | Technology | Responsibility |
 |---|---|---|
 | Frontend | React | Operations dashboard |
-| Backend | Node.js / Express | REST API and business logic |
+| Backend | Node.js / Express | API and business logic |
 | Database | MySQL | Customers, requests and audit logs |
-| AI Provider | MockAIProvider initially | Request classification and response drafting |
-| Automation | Python | Health checks and operational scripts |
-| Containers | Docker | Consistent application environments |
-| CI/CD | GitHub Actions | Automated testing |
+| AI Provider | MockAIProvider initially | Classification and response drafting |
+| Agent Tools | JavaScript | Customer and order retrieval |
+| Automation | Python | Operational health checks |
+| Containers | Docker | Application containerization |
+| CI/CD | GitHub Actions | Automated testing and builds |
 | Infrastructure | Terraform | Infrastructure as Code |
+| Monitoring | Prometheus / Grafana | Metrics and observability |
 
-## 4. Main Request Lifecycle
+## 4. Planned Request Lifecycle
 
 1. Receive a customer request.
 2. Validate and store the request.
@@ -36,25 +66,64 @@ The frontend has been successfully scaffolded and launched locally.
 4. Retrieve relevant customer information.
 5. Generate a response draft.
 6. Request human approval for sensitive actions.
-7. Record the complete activity history.
+7. Record relevant operations in audit logs.
 
-## 5. Architecture Principles
+## 5. Repository Structure
 
-- Separation of concerns
-- Modular components
-- Backend-controlled AI integrations
-- Secure environment configuration
-- Human oversight
-- Structured logging
-- Testable business logic
+```text
+opsdesk-ai/
+├── apps/
+│   ├── web/
+│   │   └── src/
+│   │       └── services/
+│   └── api/
+│       └── src/
+│           ├── controllers/
+│           ├── routes/
+│           ├── app.js
+│           └── server.js
+├── automation/
+├── infrastructure/
+├── tests/
+└── docs/
+```
 
-## 6. Security Considerations
+## 6. Engineering Principles
 
-- API credentials must remain on the backend.
-- Synthetic data will be used during development.
-- Sensitive actions require human approval.
-- Simulated AI outputs must be clearly identified.
+- Separation of concerns.
+- Modular and maintainable code.
+- Backend-controlled AI integrations.
+- Secure configuration and credential handling.
+- Testable business logic.
+- Structured logging and error handling.
+- Human oversight for sensitive actions.
+- Transparent AI behavior.
 
-## 7. Current Limitations
+## 7. Security Considerations
 
-The Node.js backend, MySQL database, AI provider, automation scripts and cloud infrastructure have not yet been implemented.
+- Use synthetic customer data during development.
+- Never expose API credentials in frontend code.
+- Store secrets in environment variables.
+- Require human approval for sensitive actions.
+- Keep an auditable history of operations.
+
+## 8. Current Limitations
+
+The following components have not yet been implemented:
+
+- MySQL database integration.
+- Customer and order management APIs.
+- Live LLM integration.
+- AI agent tools and workflows.
+- Human approval backend.
+- Automated AI evaluation.
+- Python automation scripts.
+- Docker-based deployment.
+- CI/CD pipeline.
+- Cloud infrastructure.
+
+## 9. Development Status
+
+The React frontend and Express backend are operational and communicate successfully through the health endpoint.
+
+The next development phase focuses on the application dashboard and core business functionality.
